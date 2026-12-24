@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Christmas surprise</title>
+<meta name="claude:search" content="An animated Christmas greeting website. A red train with gifts circles a decorated tree while children play, and a button opens a second scene where two skaters draw a heart on ice and fly away on a dragon.">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#14244d;--deep:#070d24;--gold:#ffd66b;--red:#d7263d;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:dark}
+*{box-sizing:inherit}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:linear-gradient(var(--deep),var(--sky));font-family:'Mountains of Christmas',Georgia,serif;color:#fff}
+svg{width:100%;height:100%;display:block;overflow:visible}
+[hidden]{display:none!important}
+.scene{height:100%}
+.bulb{animation:blink 1.4s infinite alternate}
+@keyframes blink{to{opacity:.35}}
+.kid{animation:hop .8s ease-in-out infinite alternate}
+@keyframes hop{to{transform:translateY(-12px)}}
+#go{cursor:pointer;outline:none}
+#go rect{animation:glow 1.2s infinite alternate}
+#go:focus-visible rect{stroke:#fff}
+@keyframes glow{to{filter:drop-shadow(0 0 14px var(--gold))}}
+text{font-family:'Mountains of Christmas',Georgia,serif;font-weight:700}
+#wish{opacity:0;transition:opacity 2s;filter:drop-shadow(0 0 12px var(--gold))}
+.nav{position:fixed;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:12px;justify-content:center}
+.nav button{font:700 1.1rem 'Mountains of Christmas',Georgia,serif;background:var(--red);color:#fff;border:2px solid var(--gold);border-radius:30px;padding:8px 20px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.bulb,.kid,#go rect{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="scene" id="home">
+<svg viewBox="0 0 600 660" aria-label="Christmas tree with a toy train and children">
+  <defs><radialGradient id="aur"><stop offset="0" stop-color="#3ee6c0" stop-opacity=".45"/><stop offset="1" stop-color="#3ee6c0" stop-opacity="0"/></radialGradient><radialGradient id="halo"><stop offset="0" stop-color="#fff3b0" stop-opacity=".9"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></radialGradient></defs>
+  <ellipse cx="300" cy="340" rx="520" ry="150" fill="url(#aur)"/><g id="snow1"></g><g id="town1"></g>
+  <rect x="-2000" y="450" width="4600" height="2000" fill="#e8f1ff"/>
+  <ellipse cx="300" cy="540" rx="240" ry="80" fill="none" stroke="#8a5a3b" stroke-width="22" stroke-dasharray="6 9"/>
+  <ellipse cx="300" cy="540" rx="240" ry="87" fill="none" stroke="#4a5068" stroke-width="3"/>
+  <ellipse cx="300" cy="540" rx="240" ry="73" fill="none" stroke="#4a5068" stroke-width="3"/>
+  <g id="back"></g>
+  <rect x="277" y="490" width="46" height="52" fill="#6b4226"/>
+  <g id="tree"></g><g id="bulbs"></g>
+  <circle cx="300" cy="104" r="62" fill="url(#halo)"/><path d="M300 72l11 27 29 2-22 19 7 29-25-16-25 16 7-29-22-19 29-2z" fill="#ffd66b" class="bulb"/>
+  <g id="go" role="button" tabindex="0" aria-label="Ready for surprise?">
+    <rect x="190" y="345" width="220" height="54" rx="27" fill="#d7263d" stroke="#ffd66b" stroke-width="3"/>
+    <text x="300" y="381" text-anchor="middle" font-size="27" fill="#fff">Ready for surprise?</text>
+  </g>
+  <g id="front"></g>
+  <g id="kids"></g>
+</svg>
+</div>
+
+<div class="scene" id="surprise" hidden>
+<svg viewBox="0 0 600 660" aria-label="Two skaters draw a heart, then fly away on a dragon">
+  <g id="snow2"></g>
+  <ellipse cx="300" cy="260" rx="520" ry="120" fill="url(#aur)"/><circle cx="490" cy="90" r="42" fill="#fff6cf"/>
+  <path d="M-2000 430L20 330 140 420 300 310 450 425 560 350 2600 430Z" fill="#2c4274"/>
+  <rect x="-2000" y="425" width="4600" height="2000" fill="#bfe3f7"/>
+  <g id="town2"></g>
+    <g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round">
+    <path id="hl" d="M300 490C270 440 150 450 155 510C160 560 260 580 300 625"/>
+    <path id="hr" d="M300 490C330 440 450 450 445 510C440 560 340 580 300 625"/>
+  </g>
+  <g id="dragon">
+    <g class="wing"><path d="M-22-25L-95-125L-190-100Q-155-75-160-35Q-125-55-108-10Q-80-35-62 10Q-45-15-20 15Z" fill="#ff7a1a" stroke="#c81e1e" stroke-width="7" stroke-linejoin="round"/><path d="M-30-20L-95-120L-160-38M-95-120L-108-14M-95-120L-64 6" fill="none" stroke="#c81e1e" stroke-width="4"/></g>
+    <g class="wing"><path d="M22-25L95-125L190-100Q155-75 160-35Q125-55 108-10Q80-35 62 10Q45-15 20 15Z" fill="#ff7a1a" stroke="#c81e1e" stroke-width="7" stroke-linejoin="round"/><path d="M30-20L95-120L160-38M95-120L108-14M95-120L64 6" fill="none" stroke="#c81e1e" stroke-width="4"/></g>
+    <path d="M-22 25Q-5 110 55 135Q95 150 125 180Q70 170 35 160Q-15 130 22 25Z" fill="#c81e1e"/>
+    <path d="M2 55Q15 120 70 150L112 172" fill="none" stroke="#ffd23f" stroke-width="7" stroke-dasharray="3 12" stroke-linecap="round"/>
+    <path d="M115 165l45 32-52-5z" fill="#ffd23f"/>
+    <path d="M-18-30Q-14-70-12-90H12Q14-70 18-30Z" fill="#c81e1e"/>
+    <ellipse cy="-98" rx="21" ry="24" fill="#d7263d"/>
+    <path d="M-14-112l-18-28 28 17zM14-112l18-28-28 17z" fill="#ffd23f"/>
+    <ellipse cy="10" rx="32" ry="55" fill="#d7263d"/>
+    <path d="M0-80V-40M0 25V62" stroke="#ffd23f" stroke-width="7" stroke-dasharray="3 10" stroke-linecap="round"/>
+    <g id="seat"></g>
+  </g>
+  <g id="boy"></g><g id="girl"></g>
+  <text id="wish" x="300" y="200" text-anchor="middle" font-size="76" fill="#ffd66b">Merry Christmas</text>
+</svg>
+<div class="nav"><button id="again">Watch again</button><button id="backBtn">Back to the tree</button></div>
+</div>
+
+<script>
+const NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function add(parent,html){const g=document.createElementNS(NS,'g');g.innerHTML=html;$(parent).appendChild(g);return g}
+
+['snow1','snow2'].forEach(id=>{let s='';for(let i=0;i<90;i++){const x=Math.random()*1000-200,y=Math.random()*430,d=4+Math.random()*6;
+s+=<circle cx="${x}" cy="${y}" r="${1+Math.random()*2}" fill="#fff">${still?'':<animate attributeName="cy" values="-10;460" dur="${d}s" begin="-${y/430*d}s" repeatCount="indefinite"/>}</circle>}add(id,s)});
+
+const col=['#ff4d5e','#ffd66b','#4dc3ff','#ff8bd1','#fff'];
+const pine=(x,y,k)=><path transform="translate(${x} ${y}) scale(${k})" d="M0-90L22-48H10L32-12H16L40 24H-40L-16-12H-32L-10-48H-22Z" fill="#123a47"/>;
+const house=(x,y)=><g transform="translate(${x} ${y})"><path d="M-28 0v-30h56V0z" fill="#4a3550"/><path d="M-36-28L0-56 36-28Z" fill="#e8f1ff"/><path d="M-17-21h11v12h-11zM7-21h11v12H7z" fill="#ffc95c"/></g>;
+['town1','town2'].forEach(id=>add(id,[-250,-120,10,75,140,465,530,600,720,850].map((x,i)=>i%3==1?house(x,450):pine(x,430,.8+i%2*.4)).join('')));
+
+[[505,150,'#17603f'],[440,130,'#1a6b46'],[375,108,'#1d764c'],[310,86,'#208253'],[245,64,'#248e59'],[185,42,'#279a60']].forEach(([y,w,c])=>{
+  const top=y-85,h=y-top;let d=M300 ${top}L${300+w} ${y};
+  for(let i=1;i<=8;i++){const x=300+w-i*w/4;d+=L${x+w/8} ${y-14}L${x} ${y}}
+  add('tree',<path d="${d}Z" fill="${c}" stroke="#e8f1ff" stroke-width="2" stroke-dasharray="14 18"/>)});
+
+const string=(x1,y1,x2,y2,sag,n)=>{add('tree',<path d="M${x1} ${y1}Q${(x1+x2)/2} ${(y1+y2)/2+sag} ${x2} ${y2}" fill="none" stroke="#6b5a2a" stroke-width="2"/>);
+  for(let i=0;i<=n;i++){const t=i/n,u=1-t,x=u*u*x1+u*t*(x1+x2)+t*t*x2,y=u*u*y1+u*t*(y1+y2+2*sag)+t*t*y2;
+  add('bulbs',<circle class="bulb" style="animation-delay:-${i*.23}s" cx="${x}" cy="${y}" r="4.5" fill="#ffe9a0"/><circle cx="${x}" cy="${y}" r="10" fill="#ffd66b" opacity=".2"/>)}};
+[[262,175,345,200,35,8],[235,250,385,270,45,13],[205,320,410,340,50,16],[180,390,430,405,55,20],[155,465,450,475,45,22]].forEach(a=>string(...a));
+[25,575].forEach(x=>{add('tree',<path d="M${x} 505V300" stroke="#3b2c3f" stroke-width="7"/>);string(x,300,300,115,110,22)});
+
+[[292,160],[332,222],[262,232],[228,300],[375,310],[300,295],[200,420],[268,430],[348,432],[405,450]].forEach(([x,y],i)=>
+add('bulbs',<circle cx="${x}" cy="${y}" r="13" fill="${i%3?'#fff':'#e0313f'}" stroke="#ffd66b" stroke-width="3"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="18" fill="${i%3?'#1d764c':'#fff'}">${['★','♥️','❄️'][i%3]}</text>));
+
+const wheels='<g fill="#222" stroke="#ffd66b" stroke-width="2"><circle cx="-18" cy="0" r="8"/><circle cx="18" cy="0" r="8"/></g>';
+const engine='<rect x="-30" y="-44" width="26" height="40" fill="#b3142b"/><rect x="-24" y="-37" width="14" height="13" fill="#ffe9a8"/><rect x="-6" y="-30" width="38" height="26" rx="10" fill="#d7263d"/><path d="M14-30l-4-18h16l-4 18z" fill="#222"/>'+wheels;
+const gift=(x,c,h)=><rect x="${x}" y="${-20-h}" width="16" height="${h}" fill="${c}"/><path d="M${x+8} ${-20-h}v${h}" stroke="#fff" stroke-width="3"/>;
+const cars=[...Array(6)].map((_,i)=>add('front',i?gift(-24,col[(i+1)%4],18)+gift(-6,col[(i+2)%4],25)+gift(11,col[(i+3)%4],14)+'<rect x="-29" y="-22" width="58" height="18" rx="4" fill="#d7263d"/>'+wheels:engine));
+
+function train(t){
+  const list=cars.map((c,i)=>{const a=t/2600-i*.28,x=300+240*Math.cos(a),y=540+80*Math.sin(a),dir=Math.sin(a)>0?-1:1,s=.85+.25*Math.sin(a);
+    c.setAttribute('transform',translate(${x} ${y}) scale(${dir*s} ${s}));return{c,y}});
+  list.sort((a,b)=>a.y-b.y).forEach(o=>{const p=$(o.y<540?'back':'front');p.appendChild(o.c)});
+}
+
+function person(shirt,girl){return <g stroke="#26304f" stroke-width="6" stroke-linecap="round"><path d="M-5-22L-12 0M5-22L12 0"/></g>+
+(girl?<path d="M0-55L-20-18H20Z" fill="${shirt}"/>:<rect x="-12" y="-52" width="24" height="32" rx="8" fill="${shirt}"/>)+
+<path d="M-9-45L-25-32M9-45L25-58" stroke="${shirt}" stroke-width="6" stroke-linecap="round"/>+
+(girl?'<path d="M-15-68Q-22-45-10-50M15-68Q22-45 10-50" stroke="#5a3218" stroke-width="7" fill="none"/>':'')+
+<circle cy="-66" r="13" fill="#f2c29b"/><path d="M-14-70Q0-94 14-70Z" fill="#d7263d"/><circle cy="-84" r="4" fill="#fff"/><circle cx="-5" cy="-66" r="1.8"/><circle cx="5" cy="-66" r="1.8"/><path d="M-5-60q5 5 10 0" fill="none" stroke="#933"/>}
+
+[[45,520,'#4dc3ff',false],[560,515,'#ff8bd1',true],[115,645,'#ffb03a',true],[490,648,'#7b5cd6',false]].forEach(([x,y,c,g],i)=>
+add('kids',<g transform="translate(${x} ${y})"><g class="kid" style="animation-delay:-${i*.3}s">${person(c,g)}</g></g>));
+
+$('boy').innerHTML=person('#2f6fe0',false);$('girl').innerHTML=person('#e0457b',true);
+
+const hl=$('hl'),hr=$('hr'),len=hl.getTotalLength();
+[hl,hr].forEach(p=>p.style.strokeDasharray=len);
+const clamp=v=>Math.max(0,Math.min(1,v)),ease=v=>v*v*(3-2*v),mix=(a,b,p)=>a+(b-a)*p;
+const place=(el,x,y,s=1,r=0)=>el.setAttribute('transform',translate(${x} ${y}) rotate(${r}) scale(${s}));
+let start=null;
+
+function show(now){
+  if(start===null)start=still?now-16000:now;
+  const t=(now-start)/1000;
+  const skate=ease(clamp(t/6));
+  [[hl,'boy'],[hr,'girl']].forEach(([path,id])=>{
+    path.style.strokeDashoffset=len*(1-skate);
+    path.style.filter=t>6?'drop-shadow(0 0 8px #ff4d88)':'none';
+    path.style.stroke=t>6?'#ff6f9f':'#fff';
+  });
+  const arrive=ease(clamp((t-7)/3)),board=ease(clamp((t-10)/1.2)),fly=ease(clamp((t-11.5)/4));
+  const dx=fly?mix(300,400,fly)+Math.sin(fly*6)*50:mix(-200,300,arrive);
+  const dy=fly?mix(505,110,fly):mix(-160,505,arrive);
+  const ds=mix(1,.35,fly);
+  place($('dragon'),dx,dy,ds,fly?Math.sin(fly*6)*14:0);
+  $('dragon').style.display=t<7?'none':'';
+  document.querySelectorAll('.wing').forEach(w=>w.setAttribute('transform',scale(1 ${.7+.3*Math.sin(t*9)})));
+  const seated=board>=1;
+  [['boy',hl,-14],['girl',hr,14]].forEach(([id,path,sx])=>{
+    const el=$(id),home=seated?$('seat'):el.ownerSVGElement;
+    if(el.parentNode!==home) home.insertBefore(el,seated?null:$('wish'));
+    if(seated){place(el,sx,28,.7);return}
+    const p=path.getPointAtLength(len*skate);
+    place(el,mix(p.x,300+sx,board),mix(p.y,533,board)-Math.sin(board*Math.PI)*90,mix(1,.7,board),skate<1?Math.sin(t*5)*9:0);
+  });
+  $('wish').style.opacity=t>14?1:0;
+}
+
+function route(){
+  const s=location.hash==='#surprise';
+  $('home').hidden=s;$('surprise').hidden=!s;start=null;
+}
+const open=()=>{location.hash='surprise'};
+$('go').onclick=open;
+$('go').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};
+$('again').onclick=()=>{start=null};
+$('backBtn').onclick=()=>{location.hash='tree'};
+addEventListener('hashchange',route);route();
+
+(function loop(now=0){
+  if($('surprise').hidden) train(still?900:now); else show(now);
+  requestAnimationFrame(loop);
+})(performance.now());
+</script>
+</body>
+</html>
